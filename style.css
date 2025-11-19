@@ -1,0 +1,95 @@
+/* ============================
+   Travel Demo — style.css
+   Polished UI for static demo
+   ============================ */
+
+/* Colors & base */
+:root {
+  --accent: #0b63ff;
+  --muted: #6b7280;
+  --card-bg: #ffffff;
+  --radius: 12px;
+  --glass: rgba(255,255,255,0.82);
+}
+* { box-sizing: border-box; }
+html,body { height: 100%; margin:0; padding:0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; background: linear-gradient(180deg,#f6f8fb,#eef4ff); color:#0b1220; }
+
+/* container */
+.container { max-width: 1100px; margin: 18px auto; padding: 12px; }
+
+/* Topbar */
+.topbar { display:flex; justify-content:space-between; align-items:center; padding:12px 18px; margin: 10px auto; border-radius:10px; background: var(--card-bg); box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
+.logo.small{ font-weight:700; }
+.nav-btn { background: transparent; border:none; font-size:14px; color:#344054; margin-right:8px; cursor:pointer; }
+
+/* Cards & UI */
+.card { background: var(--card-bg); border-radius: var(--radius); padding: 16px; box-shadow: 0 6px 18px rgba(15,23,42,0.04); margin: 14px 0; }
+.hero { display:flex; gap:16px; align-items:center; padding:18px; }
+.hero-content { flex:1 1 420px; min-width:260px; }
+.brand{ display:flex; flex-direction:column; gap:2px; margin-bottom:6px; }
+.logo { font-weight:800; font-size:20px; }
+.logo .accent{ color: var(--accent); }
+.tag { color: var(--muted); font-size:12px; }
+.hero-title{ margin:8px 0 6px 0; font-size:20px; }
+.hero-sub{ margin:0 0 10px 0; color:var(--muted) }
+
+/* Buttons */
+.btn { background: var(--accent); color:#fff; padding:10px 14px; border-radius:10px; border:none; cursor:pointer; }
+.btn.ghost { background:transparent; color: var(--accent); border:1px solid rgba(11,99,255,0.12); }
+.btn.small{ padding:6px 8px; font-size:13px; border-radius:8px; }
+.social-row { display:flex; gap:8px; margin-top:8px; }
+
+/* Inputs */
+.input { padding:10px; border-radius:8px; border:1px solid #e6eef9; min-width:140px; }
+.row{ display:flex; gap:8px; align-items:center; }
+.wrap{ flex-wrap:wrap; }
+.tabs{ display:flex; gap:8px; margin-top:12px; }
+.tab{ padding:8px 12px; border-radius:10px; border:1px solid transparent; background:transparent; cursor:pointer; }
+.tab.active{ background: rgba(11,99,255,0.08); color:var(--accent); }
+
+/* Results */
+.results{ margin-top:12px; }
+.flight{ display:flex; justify-content:space-between; align-items:center; border:1px solid #eef2fb; padding:12px; border-radius:8px; margin-top:10px; background:#fff; }
+.hotel{ display:grid; grid-template-columns: 1fr 110px; gap:12px; border:1px solid #eef2fb; padding:12px; border-radius:8px; margin-top:10px; background:#fff; }
+.muted{ color:var(--muted); font-size:13px; }
+.note{ margin-top:8px; color:var(--muted); }
+
+/* footer */
+.footer{ display:flex; justify-content:space-between; align-items:center; padding:12px 18px; font-size:14px; margin-top:20px; }
+
+/* Modal */
+.modal{ position: fixed; inset:0; background: rgba(2,6,23,0.4); display:flex; align-items:center; justify-content:center; padding:12px; z-index:60; }
+.modal-content{ width:100%; max-width:720px; position:relative; }
+.close{ position:absolute; right:8px; top:8px; border:none; background:transparent; font-size:18px; cursor:pointer; }
+
+/* Chat */
+.chatbox{ margin-top:12px; background:#fff; padding:12px; border-radius:8px; border:1px solid #eef2f8; }
+.chatlog{ max-height:180px; overflow:auto; border:1px solid #f1f5f9; padding:8px; border-radius:8px; margin-bottom:8px; }
+
+/* Consent */
+.consent-card{ position: fixed; left:12px; bottom:12px; background:#fff; padding:10px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.06); z-index:70; display:flex; gap:10px; align-items:center; }
+
+/* Banner video (Option B) */
+#bgVideo { position: relative; display:block; width:100%; height:40vh; min-height:180px; max-height:360px; object-fit:cover; border-radius:10px; overflow:hidden; }
+.hero { align-items:flex-start; gap:18px; }
+.hero img { max-width:160px; border-radius:8px; }
+.hero-cta{ display:flex; gap:8px; margin-top:8px; }
+
+/* Responsive adjustments */
+@media (max-width: 920px) {
+  .hero { flex-direction:column; align-items:flex-start; }
+  #bgVideo { height:28vh; min-height:140px; }
+  .row{ flex-direction:column; align-items:stretch; }
+  .topbar { flex-direction:column; gap:8px; align-items:flex-start; }
+  .footer { flex-direction:column; gap:8px; align-items:flex-start; }
+}
+
+/* small polish */
+.input:focus { outline: none; box-shadow: 0 0 0 4px rgba(11,99,255,0.06); border-color: rgba(11,99,255,0.18); }
+.btn:active { transform: translateY(1px); }
+
+/* ensure content sits above any accidental lower z-index elements */
+.container, .card, header, footer, .modal { position: relative; z-index: 1; }
+
+/* helper for pre tag inside booking modal */
+#bookingDetails { background:#fbfbff; padding:8px; border-radius:6px; border:1px dashed #eef2fb; }

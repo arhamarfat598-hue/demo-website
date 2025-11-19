@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Travel Demo — Full Feature Preview</title>
+  <meta name="description" content="Demo travel booking website: flights, hotels, cars, bookings, mock payments, invoices, promo codes." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER / BANNER VIDEO (Option B: banner/header video) -->
+  <header class="hero card" id="heroHeader" role="banner">
+    <video id="bgVideo" autoplay muted loop playsinline>
+      <source src="video.mp4.mp4" type="video/mp4" />
+      <!-- Replace src above with "video.mp4" if you have a real .mp4 file in same folder -->
+    </video>
+    <div class="hero-content">
+      <div class="brand">
+        <div class="logo">Travel<span class="accent">Demo</span></div>
+        <div class="tag">Professional travel booking — Demo</div>
+      </div>
+
+      <h1 class="hero-title">Flights • Hotels • Cars — Book with confidence (Demo)</h1>
+      <p class="hero-sub">Client-ready preview: search, filter, book, promo codes, invoices — everything mocked for presentation.</p>
+
+      <div class="hero-cta">
+        <button class="btn" onclick="showSection('search')">Start Searching</button>
+        <button class="btn ghost" onclick="openAuth()">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOP NAV -->
+  <nav class="topbar card" role="navigation" aria-label="Main navigation">
+    <div class="nav-left">
+      <div class="logo small">Travel<span class="accent">Demo</span></div>
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn" onclick="showSection('search')">Search</button>
+      <button class="nav-btn" onclick="showSection('itinerary')">My Trips</button>
+      <button class="nav-btn" onclick="showSection('support')">Support</button>
+      <button id="loginBtn" class="btn small" onclick="openAuth()">Login</button>
+    </div>
+  </nav>
+
+  <!-- CONSENT (GDPR demo) -->
+  <div id="consent" class="consent-card" role="dialog" aria-label="Cookie consent">
+    <div>We use demo cookies & analytics for this preview. By continuing you accept demo data usage.</div>
+    <div><button class="btn small" onclick="acceptConsent()">Accept</button></div>
+  </div>
+
+  <main class="container" id="mainContent">
+    <!-- AUTH MODAL -->
+    <div id="authModal" class="modal" aria-hidden="true" style="display:none">
+      <div class="modal-content card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="close" onclick="closeAuth()" aria-label="Close">✕</button>
+        <h3 id="authTitle">Login</h3>
+
+        <div id="authForms">
+          <div id="loginForm">
+            <input id="loginEmail" class="input" placeholder="Email or mobile" aria-label="Email or mobile" />
+            <input id="loginPassword" class="input" type="password" placeholder="Password" aria-label="Password" />
+            <div class="row">
+              <button class="btn" onclick="doLogin()">Login</button>
+              <button class="btn ghost" onclick="switchTo('register')">Create account</button>
+            </div>
+            <a href="#" onclick="forgotPassword()">Forgot password?</a>
+
+            <div class="social-row" style="margin-top:10px">
+              <button class="btn social google" onclick="socialLogin('google')">Login with Google</button>
+              <button class="btn social fb" onclick="socialLogin('facebook')">Login with Facebook</button>
+            </div>
+
+            <div id="authMsg" class="muted" style="margin-top:8px"></div>
+          </div>
+
+          <div id="registerForm" style="display:none">
+            <input id="regName" class="input" placeholder="Full name" />
+            <input id="regEmail" class="input" placeholder="Email or mobile" />
+            <input id="regPassword" class="input" type="password" placeholder="Password" />
+            <div class="row">
+              <button class="btn" onclick="doRegister()">Create account</button>
+              <button class="btn ghost" onclick="switchTo('login')">Back to login</button>
+            </div>
+            <div id="regMsg" class="muted" style="margin-top:8px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN SEARCH -->
+    <section id="search" class="card section">
+      <h2>Search Travel</h2>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-type="flights" onclick="setTab('flights')">Flights</button>
+        <button class="tab" data-type="hotels" onclick="setTab('hotels')">Hotels</button>
+        <button class="tab" data-type="cars" onclick="setTab('cars')">Cars</button>
+      </div>
+
+      <!-- FLIGHTS PANEL -->
+      <div id="flightsPanel" class="panel">
+        <div class="search-card">
+          <div class="row wrap">
+            <select id="tripType" class="input" onchange="onTripTypeChange()">
+              <option value="oneway">One-way</option>
+              <option value="round">Round-trip</option>
+              <option value="multi">Multi-city</option>
+            </select>
+
+            <input id="from0" class="input" placeholder="From (city/airport)" value="DEL" oninput="mockAutocomplete(this)" />
+            <input id="to0" class="input" placeholder="To (city/airport)" value="BOM" oninput="mockAutocomplete(this)" />
+
+            <input id="date0" class="input" type="date" value="2025-12-10" />
+            <input id="date1" class="input" type="date" value="2025-12-15" style="display:none" />
+
+            <select id="adults" class="input">
+              <option value="1">1 adult</option><option value="2">2 adults</option><option value="3">3 adults</option>
+            </select>
+
+            <input id="maxPrice" class="input" placeholder="Max price (INR)" />
+            <select id="airlineFilter" class="input"><option value="">Any airline</option><option>IndiGo</option><option>Air India</option><option>Vistara</option><option>SpiceJet</option></select>
+            <select id="stopsFilter" class="input"><option value="">Any stops</option><option value="0">Non-stop</option><option value="1">1 stop</option></select>
+
+            <button class="btn" onclick="searchFlights()">Search Flights</button>
+          </div>
+          <div class="muted note">Tip: This demo will call <code>http://localhost:4000</code> if available; otherwise it displays mock data.</div>
+        </div>
+
+        <div id="flightResults" class="results" aria-live="polite"></div>
+      </div>
+
+      <!-- HOTELS PANEL -->
+      <div id="hotelsPanel" class="panel" style="display:none">
+        <div class="search-card">
+          <div class="row wrap">
+            <input id="hotelDest" class="input" placeholder="City or hotel" value="Mumbai" />
+            <input id="hotelFrom" class="input" type="date" value="2025-12-10" />
+            <input id="hotelTo" class="input" type="date" value="2025-12-12" />
+            <select id="hotelStars" class="input"><option value="">Any stars</option><option value="5">5★</option><option value="4">4★</option><option value="3">3★</option></select>
+            <button class="btn" onclick="searchHotels()">Search Hotels</button>
+          </div>
+        </div>
+        <div id="hotelResults" class="results"></div>
+      </div>
+
+      <!-- CARS PANEL -->
+      <div id="carsPanel" class="panel" style="display:none">
+        <div class="search-card">
+          <div class="row wrap">
+            <input id="carCity" class="input" placeholder="Pickup city" value="Mumbai" />
+            <input id="carFrom" class="input" type="date" value="2025-12-10" />
+            <input id="carTo" class="input" type="date" value="2025-12-12" />
+            <button class="btn" onclick="searchCars()">Search Cars</button>
+          </div>
+        </div>
+        <div id="carResults" class="results"></div>
+      </div>
+    </section>
+
+    <!-- ITINERARY -->
+    <section id="itinerary" class="card section" style="display:none">
+      <h2>Your Trips</h2>
+      <div id="myTrips" class="results"></div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section id="support" class="card section" style="display:none">
+      <h2>Support</h2>
+      <p>Chat (demo) and helpline: <strong>+91 1800-XXX-XXXX</strong></p>
+      <div id="chatBox" class="chatbox" aria-live="polite">
+        <div class="muted">Demo chatbot: ask about bookings, refunds, help.</div>
+        <div id="chatLog" class="chatlog" role="log"></div>
+        <div class="row">
+          <input id="chatInput" class="input" placeholder="Type a question..." />
+          <button class="btn" onclick="sendChat()">Send</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer card">
+    <div>Demo site — not for production. <span class="muted">Analytics & GDPR placeholders included.</span></div>
+    <div>Backend endpoint used (optional): <code>http://localhost:4000</code></div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div id="bookingModal" class="modal" style="display:none">
+    <div class="modal-content card">
+      <button class="close" onclick="closeBooking()">✕</button>
+      <h3>Confirm Booking</h3>
+      <pre id="bookingDetails" class="muted" style="white-space:pre-wrap"></pre>
+      <div style="margin-top:10px">
+        <input id="promoCode" class="input" placeholder="Promo code (TRY10 = 10% off)" />
+        <div class="row" style="margin-top:12px">
+          <button class="btn" onclick="confirmBooking()">Pay & Confirm (Mock)</button>
+          <button class="btn ghost" onclick="closeBooking()">Cancel</button>
+        </div>
+        <div id="bookingMsg" class="muted" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
